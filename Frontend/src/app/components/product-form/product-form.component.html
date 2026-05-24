@@ -1,0 +1,41 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h2>
+  </div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Product Name</label>
+      <input type="text" formControlName="name" placeholder="Enter product name">
+      <span class="validation-error" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+        Name is required (min 2 characters)
+      </span>
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <input type="text" formControlName="category" placeholder="Enter category">
+      <span class="validation-error" *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched">
+        Category is required
+      </span>
+    </div>
+    <div class="form-group">
+      <label>Price</label>
+      <input type="number" formControlName="price" placeholder="Enter price">
+      <span class="validation-error" *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+        Price is required and must be 0 or more
+      </span>
+    </div>
+    <div class="form-group">
+      <label>Quantity</label>
+      <input type="number" formControlName="quantity" placeholder="Enter quantity">
+      <span class="validation-error" *ngIf="productForm.get('quantity')?.invalid && productForm.get('quantity')?.touched">
+        Quantity is required and must be 0 or more
+      </span>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn-submit">{{ isEditMode ? 'Update Product' : 'Add Product' }}</button>
+      <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>

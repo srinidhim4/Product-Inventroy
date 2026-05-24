@@ -1,0 +1,35 @@
+<div class="list-container">
+  <div class="list-header">
+    <h2>All Products</h2>
+    <a routerLink="/products/add" class="btn-add">+ Add Product</a>
+  </div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  <div *ngIf="products.length === 0" class="empty">No products found. Add your first product!</div>
+  <table *ngIf="products.length > 0" class="product-table">
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category }}</td>
+        <td>{{ product.price | currency }}</td>
+        <td>{{ product.quantity }}</td>
+        <td class="actions">
+          <button (click)="editProduct(product.id)" class="btn-edit">Edit</button>
+          <button (click)="deleteProduct(product.id)" class="btn-delete">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
